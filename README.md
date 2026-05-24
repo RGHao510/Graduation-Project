@@ -1,6 +1,5 @@
-# 海南自贸港数字加工贸易合规规则提取与检测系统
+﻿# 海南自贸港数字加工贸易合规规则提取与检测系统
 
-Digital Processing Trade Compliance Rule Extraction and Detection System for Hainan Free Trade Port
 数字加工贸易合规规则提取与检测系统，基于 AI 技术实现政策文件的规则自动提取与合规检测。
 
 ## 技术栈
@@ -8,10 +7,9 @@ Digital Processing Trade Compliance Rule Extraction and Detection System for Hai
 ### 后端
 - Spring Boot 3.2.0
 - MyBatis-Plus 3.5.6
-- MySQL 8.0.33
+- MySQL
 - Apache POI (Word/PDF 解析)
 - PDFBox (PDF 处理)
-- 火山引擎豆包大模型 API（规则提取核心能力）
 
 ### 前端
 - Vue 3
@@ -31,7 +29,7 @@ Digital Processing Trade Compliance Rule Extraction and Detection System for Hai
 
 ## 项目结构
 
-```
+`
 hainan2/
 ├── backend/                    # 后端 Spring Boot 项目
 │   ├── src/main/java/com/hainan/freeport/
@@ -43,6 +41,7 @@ hainan2/
 │   │   └── util/             # 工具类
 │   └── src/main/resources/
 │       ├── application.yml    # 应用配置
+│       ├── application-dev.yml # 开发环境配置
 │       └── init.sql          # 数据库初始化脚本
 ├── src/                       # 前端 Vue 项目源码
 │   ├── api/                  # API 封装
@@ -50,7 +49,7 @@ hainan2/
 │   ├── utils/                # 工具函数
 │   └── views/                # 页面组件
 └── dist/                      # 前端构建产物
-```
+`
 
 ## 快速开始
 
@@ -63,40 +62,45 @@ hainan2/
 
 ### 1. 数据库初始化
 
-```bash
+`ash
 mysql -u root -p < backend/src/main/resources/init.sql
-```
+`
 
-### 2. 后端启动
+### 2. 配置 AI API 密钥
 
-```bash
+**获取 API 密钥**：
+1. 访问 [豆包大模型开放平台](https://www.doubao.com)
+2. 注册/登录账号，创建应用
+3. 获取 API Key
+
+**配置方式**：
+
+编辑 ackend/src/main/resources/application-dev.yml，填入你的 API 密钥：
+
+`yaml
+ai:
+  api-key: your-api-key-here
+  base-url: https://ark.cn-beijing.volces.com/api/v3
+`
+
+### 3. 后端启动
+
+`ash
 cd backend
 mvn clean install
 mvn spring-boot:run
-```
+`
 
 后端地址：http://localhost:8080/api
 
-### 3. 前端启动
+### 4. 前端启动
 
-```bash
+`ash
 npm install
 npm run dev
-```
+`
 
 前端地址：http://localhost:3000
-
-### 4. 生产环境构建
-
-```bash
-# 前端
-npm run build
-
-# 后端
-cd backend
-mvn package
-java -jar target/freeport-compliance-1.0.0.jar
-```
 
 ## 默认账号
 
@@ -105,25 +109,38 @@ java -jar target/freeport-compliance-1.0.0.jar
 
 ## 配置说明
 
-### 后端配置
+### 数据库配置
 
-修改 `backend/src/main/resources/application.yml`：
+修改 ackend/src/main/resources/application.yml：
 
-```yaml
+`yaml
 spring:
   datasource:
     url: jdbc:mysql://localhost:3306/freeport_compliance
     username: your_username
     password: your_password
+`
 
-ai:
-  api-key: your-api-key
-  base-url: https://ark.cn-beijing.volces.com/api/v3/chat/completions
-```
+### AI API 配置
 
-### 前端配置
+除了直接修改配置文件，还可以使用以下方式：
 
-前端 API 代理配置在 `vite.config.js` 中，默认代理到 `http://localhost:8080/api`。
+**方式二：环境变量**
+`ash
+# Linux/Mac
+export AI_API_KEY=your-api-key
+
+# Windows PowerShell
+="your-api-key"
+`
+
+**方式三：.env 文件**
+创建 .env 文件：
+`
+AI_API_KEY=your-api-key
+`
+
+> **注意**：API 密钥是敏感信息，不要提交到版本控制！
 
 ## 功能说明
 

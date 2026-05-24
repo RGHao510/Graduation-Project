@@ -1,0 +1,10 @@
+﻿# 开发环境配置
+ai:
+  # 请在此配置你的豆包大模型 API 密钥
+  # 前往 https://www.doubao.com 申请 API 密钥
+  api-key: your-api-key-here
+  base-url: https://ark.cn-beijing.volces.com/api/v3
+
+# 跨域配置
+cors:
+  allowed-origins: http://localhost:3000,http://127.0.0.1:3000

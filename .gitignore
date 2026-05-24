@@ -23,6 +23,3 @@ Thumbs.db
 # Environment
 .env
 .env.local
-
-# Development config
-backend/src/main/resources/application-dev.yml
