@@ -1,0 +1,13 @@
+/* 禁止整页（document）滚动，仅应用内主内容区滚动，避免出现双滚动条 */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+#app {
+  height: 100%;
+  overflow: hidden;
+}

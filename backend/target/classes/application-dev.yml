@@ -1,0 +1,11 @@
+# 开发环境配置
+ai:
+  # 方式1：从环境变量读取（推荐用于生产环境）
+  # api-key: ${AI_API_KEY}
+  # 方式2：直接填写（仅用于开发测试）
+  api-key: cc68edc3-0da4-4918-bf94-edcc0070ad69
+  base-url: https://ark.cn-beijing.volces.com/api/v3
+
+# 跨域配置
+cors:
+  allowed-origins: http://localhost:3000,http://127.0.0.1:3000
